@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Admin Dashboard</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/site.css" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row flex-nowrap">
+            <div class="col-auto bg-dark p-3 min-vh-100">
+                <h3 class="text-white">Admin Panel</h3>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="@Url.Action("Dashboard", "Adminn")">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="@Url.Action("Login", "Adminn")">Logout</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="col p-4">
+                <h2 class="mb-4">@ViewBag.Title</h2>
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+</body>
+</html>

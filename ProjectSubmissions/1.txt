@@ -1,0 +1,53 @@
+public ActionResult AssignTask()
+{
+    if (Session["SupervisorId"] == null)
+        return RedirectToAction("SupervisorLogin");
+
+    int supervisorId = (int)Session["SupervisorId"];
+    var groups = db.Groups.Where(g => g.SupervisorId == supervisorId).ToList();
+    ViewBag.Groups = new SelectList(groups, "GroupID", "GroupName");
+    return View();
+}
+
+[HttpPost]
+public ActionResult AssignTask(Task task, HttpPostedFileBase file)
+{
+    if (Session["SupervisorId"] == null)
+        return RedirectToAction("SupervisorLogin");
+
+    if (ModelState.IsValid && file != null)
+    {
+        // Get the path for the "Uploads" directory
+        string uploadsPath = Server.MapPath("~/Uploads");
+
+        // Check if the directory exists, if not, create it
+        if (!Directory.Exists(uploadsPath))
+        {
+            Directory.CreateDirectory(uploadsPath);
+        }
+
+        // Combine the path with the file name
+        string filePath = Path.Combine(uploadsPath, Path.GetFileName(file.FileName));
+
+        // Save the file
+        file.SaveAs(filePath);
+
+        // Save the file path to the Task object
+        task.FilePath = "/Uploads/" + Path.GetFileName(file.FileName);
+
+        db.Tasks.Add(task);
+        db.SaveChanges();
+        ViewBag.Message = "Task assigned successfully!";
+    }
+
+    int supervisorId = (int)Session["SupervisorId"];
+    var groups = db.Groups.Where(g => g.SupervisorId == supervisorId).ToList();
+    ViewBag.Groups = new SelectList(groups, "GroupID", "GroupName");
+    TempData["SuccessMessage"] = "Task assigned successfully!";
+    return RedirectToAction("AssignTask");
+
+    TempData["ErrorMessage"] = "There was an error assigning the task. Please try again.";
+    return RedirectToAction("AssignTask");
+
+    return View(task);
+}

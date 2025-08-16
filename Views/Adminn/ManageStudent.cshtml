@@ -1,0 +1,186 @@
+﻿@model IEnumerable<WebApplication13.Models.Student>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students</title>
+
+    <!-- Bootstrap & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Segoe UI', sans-serif;
+            color: #001f3f;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: black;
+            margin-bottom: 25px;
+        }
+
+        .btn-back {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: black;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .btn-back:hover {
+            background-color: black;
+            color: white;
+
+        }
+
+        .btn-custom {
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .btn-edit {
+            background-color: orangered;
+            color: #000;
+            border: none;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-edit:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+
+        .table thead {
+            background-color: #002855;
+            color: white;
+            text-align: center;
+        }
+
+        .table tbody tr {
+            text-align: center;
+        }
+
+        media (max-width: 576px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .btn-back {
+                font-size: 0.9rem;
+                padding: 6px 10px;
+            }
+
+            .header-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="@Url.Action("Dashboard", "Adminn")" class="btn-back">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="container">
+        <div class="header-title">Manage Students</div>
+
+        <div class="d-flex justify-content-end mb-3">
+            <a href="@Url.Action("AddStudent", "Adminn")" class="btn btn-primary btn-custom">
+                <i class="fas fa-user-plus"></i> Add Student
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Group</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>@student.StudentId</td>
+                            <td>@student.Name</td>
+                            <td>@student.Group.GroupName</td>
+                            <td>
+                                <a href="@Url.Action("EditStudent", "Adminn", new { id = student.StudentId })" class="btn btn-edit btn-custom">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Success Notification Toast -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="toast align-items-center text-bg-success border-0 show" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @TempData["SuccessMessage"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toastEl = document.querySelector('.toast');
+            if (toastEl) {
+                new bootstrap.Toast(toastEl).show();
+            }
+        });
+    </script>
+
+</body>
+</html>

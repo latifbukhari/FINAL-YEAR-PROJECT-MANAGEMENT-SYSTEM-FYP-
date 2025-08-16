@@ -1,0 +1,107 @@
+pc for router 1:
+ip:192.168.0.0/29
+DM:255.255.255.248
+jump:256-248 = 8
+ip:192.168.0.1......0.7
+
+pc for router 2:
+ip:192.168.0.8/29
+DM:255.255.255.248
+jump:256-248 = 8
+ip:192.168.0.9......0.15
+
+pc for router 3:
+ip:192.168.0.16/29
+DM:255.255.255.248
+jump:256-248 = 8
+ip:192.168.0.17......0.23
+
+pc for router 4:
+ip:192.168.0.24/29
+DM:255.255.255.248
+jump:256-248 = 8
+ip:192.168.0.25......0.31
+
+pc for router 5:
+ip:192.168.0.32/29
+DM:255.255.255.248
+jump:256-248 = 8
+ip:192.168.0.33......0.39
+
+
+
+A /30 subnet provides exactly 4 IP addresses: 2 usable addresses (for each side of the link) and 2 reserved (network and broadcast addresses). This is ideal for point-to-point links.
+
+Let’s use the 203.0.113.0/30 public IP range, subdividing it into /30 subnets:
+
+Public IP Allocation (Router-to-Router Links)
+
+1. Link between Router 1 and Router 2: 203.0.113.0/30
+
+Network Address: 203.0.113.0
+
+Router 1 IP: 203.0.113.1
+
+Router 2 IP: 203.0.113.2
+
+Broadcast Address: 203.0.113.3
+
+
+
+2. Link between Router 2 and Router 3: 203.0.113.4/30
+
+Network Address: 203.0.113.4
+
+Router 2 IP: 203.0.113.5
+
+Router 3 IP: 203.0.113.6
+
+Broadcast Address: 203.0.113.7
+
+
+
+3. Link between Router 3 and Router 4: 203.0.113.8/30
+
+Network Address: 203.0.113.8
+
+Router 3 IP: 203.0.113.9
+
+Router 4 IP: 203.0.113.10
+
+Broadcast Address: 203.0.113.11
+
+
+
+4. Link between Router 4 and Router 5: 203.0.113.12/30
+
+Network Address: 203.0.113.12
+
+Router 4 IP: 203.0.113.13
+
+Router 5 IP: 203.0.113.14
+
+Broadcast Address: 203.0.113.15
+
+
+
+5. Link between Router 5 and Router 1: 203.0.113.16/30
+
+Network Address: 203.0.113.16
+
+Router 5 IP: 203.0.113.17
+
+Router 1 IP: 203.0.113.18
+
+Broadcast Address: 203.0.113.19
+
+
+
+
+Summary
+
+Each /30 subnet has a 255.255.255.252 subnet mask.
+
+This setup uses IPs from 203.0.113.0 to 203.0.113.19, with each link having its own /30 subnet.
+
+
+This plan is simple to manage and conserves IP addresses, while meeting the needs of each point-to-point router connection.

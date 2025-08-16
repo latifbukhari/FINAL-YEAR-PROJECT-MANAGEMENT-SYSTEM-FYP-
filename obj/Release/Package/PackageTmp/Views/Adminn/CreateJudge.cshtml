@@ -1,0 +1,225 @@
+﻿@model WebApplication13.Models.Judge
+@{
+    ViewBag.Title = "Create Judge";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Create Judge</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Bootstrap & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            margin-top: 3%;
+        }
+
+        .back-button {
+            background-color: black;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #333;
+        }
+
+        .page-header {
+            color: black;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-control {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .text-danger {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .btn {
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding: 10px 20px;
+        }
+
+        .btn-submit {
+            background-color: red;
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: orangered;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        @@media (max-width: 576px) {
+            .container {
+                margin-top: 20px;
+                padding: 20px;
+            }
+
+            .back-button {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+
+            .d-flex.justify-content-center.gap-3 {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <a href="@Url.Action("Dashboard", "Adminn")" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+
+        <div class="page-header">Create Judge</div>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("CreateJudge", "Adminn", FormMethod.Post, new { id = "judgeForm" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-6 form-group mb-3">
+                    @Html.LabelFor(m => m.Name)
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Enter judge name", id = "judgeName" })
+                    <small class="text-danger" id="nameError">Only alphabets allowed and cannot be empty.</small>
+                </div>
+
+                <div class="col-md-6 form-group mb-3">
+                    @Html.LabelFor(m => m.Email)
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Enter email", id = "email" })
+                    <small class="text-danger" id="emailError">Enter a valid email format and cannot be empty.</small>
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                @Html.Label("Password")
+                @Html.PasswordFor(m => m.password, new { @class = "form-control", placeholder = "Enter password", id = "Password", required = "required" })
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button type="submit" class="btn btn-submit">➕ Create Judge</button>
+                @Html.ActionLink("↩️ Back to Dashboard", "Dashboard", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+
+    <script>
+        var existingJudges = @Html.Raw(ViewBag.ExistingJudgesJson ?? "[]");
+
+        document.getElementById("judgeForm").addEventListener("submit", function (event) {
+            let isValid = true;
+
+            // Inputs
+            let nameInput = document.getElementById("judgeName");
+            let emailInput = document.getElementById("email");
+            let nameError = document.getElementById("nameError");
+            let emailError = document.getElementById("emailError");
+
+            let nameVal = nameInput.value.trim();
+            let emailVal = emailInput.value.trim();
+
+            // Regex
+            let nameRegex = /^[A-Za-z\s]+$/;
+            let emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+
+            // Name validation
+            if (nameVal === "" || !nameRegex.test(nameVal)) {
+                nameError.style.display = "block";
+                isValid = false;
+            } else {
+                nameError.style.display = "none";
+            }
+
+            // Email validation
+            if (emailVal === "" || !emailRegex.test(emailVal)) {
+                emailError.style.display = "block";
+                isValid = false;
+            } else {
+                emailError.style.display = "none";
+            }
+
+            // Duplicate check (case-insensitive)
+            let lowerName = nameVal.toLowerCase();
+            let lowerEmail = emailVal.toLowerCase();
+
+            let nameExists = existingJudges.some(j => j.Name.toLowerCase() === lowerName);
+            let emailExists = existingJudges.some(j => j.Email.toLowerCase() === lowerEmail);
+
+            if (nameExists) {
+                nameError.textContent = "Judge name already exists.";
+                nameError.style.display = "block";
+                isValid = false;
+            }
+
+            if (emailExists) {
+                emailError.textContent = "Email already exists.";
+                emailError.style.display = "block";
+                isValid = false;
+            }
+
+            if (!isValid) event.preventDefault();
+        });
+    </script>
+
+</body>
+</html>

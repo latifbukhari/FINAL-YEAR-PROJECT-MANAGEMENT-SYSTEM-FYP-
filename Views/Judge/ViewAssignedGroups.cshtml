@@ -1,0 +1,167 @@
+﻿@{
+    ViewBag.Title = "Assigned Groups";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewBag.Title</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; /* White background */
+            margin: 0;
+            color: #333;
+        }
+
+        /* Page Header Styling */
+        .page-header {
+            background-color: white;
+            color: black; /* Black headings */
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-top: 13%;
+        }
+
+            .page-header h2 {
+                margin: 0;
+                font-size: 1.8rem;
+                color: black; /* Ensure heading text is black */
+            }
+
+        /* Container Styling */
+        .container {
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+        .group-card {
+            border-radius: 10px;
+            border: none;
+            padding: 20px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        /* Table Styling */
+        .table {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+            .table th {
+                background-color: black; /* Black table header */
+                color: white; /* White text */
+                font-weight: bold;
+                text-align: center;
+                padding: 12px;
+            }
+
+            .table td {
+                text-align: center;
+                padding: 12px;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+        /* Buttons Styling */
+        .btn {
+            background-color: black; /* Black button */
+            color: white; /* White text */
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .btn:hover {
+                background-color: #333; /* Darker black */
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+                color: white;
+            }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: black;
+            border-color: black;
+        }
+
+            .back-button:hover {
+                background-color: #333;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Back to Dashboard Button -->
+    <a href="@Url.Action("Dashboard", "Judge")" class="btn back-button">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2><i class="fas fa-users me-2"></i> Assigned Groups</h2>
+    </div>
+
+    <div class="container">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger text-center fw-bold">@TempData["Error"]</div>
+        }
+
+        @if (Model.Count == 0)
+        {
+            <p class="text-center text-muted">No groups assigned to your jury.</p>
+        }
+        else
+        {
+            <div class="group-card mt-3">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Group ID</th>
+                            <th>Group Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var group in Model)
+                        {
+                            <tr>
+                                <td>@group.GroupId</td>
+                                <td>@group.GroupName</td>
+                                <td>
+                                    <a href="@Url.Action("ReviewProposals", "Judge", new { groupId = group.GroupId })"
+                                       class="btn btn-sm">
+                                        View Proposals
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 1. Enable migrations
+Enable-Migrations
+
+# 2. Add a new migration
+Add-Migration MigrationName
+
+# 3. Apply migrations to the database
+Update-Database
+
+# 4. Revert to a specific migration
+Update-Database -TargetMigration MigrationName
+
+# 5. Rollback all migrations (to initial state)
+Update-Database -TargetMigration:0
+
+# 6. View all migrations (applied and pending)
+Get-Migrations
+
+# 7. Remove the last migration (if not applied)
+Remove-Migration
+
+# 8. Generate an SQL script for migrations
+Update-Database -Script

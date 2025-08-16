@@ -1,0 +1,190 @@
+﻿@model WebApplication13.Models.Student
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Student</title>
+
+    <!-- Bootstrap & Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            margin-top: 3%;
+        }
+
+        .page-header {
+            color: black;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .form-group label {
+            font-weight: bold;
+        }
+
+        .form-control {
+            padding: 10px;
+            font-size: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding: 10px 20px;
+        }
+
+        .btn-submit {
+            background-color: red;
+            color: white;
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background-color: orangered;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: black;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .back-button:hover {
+            background-color: #333;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1050;
+        }
+
+        .validation-message {
+            color: #ff4d4f;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        media (max-width: 576px) {
+            .container {
+                margin-top: 20px;
+                padding: 20px;
+            }
+
+            .row .col-md-6 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .d-flex.justify-content-center.gap-3 {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .back-button {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="@Url.Action("Dashboard", "Adminn")" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="container">
+        <!-- Toast Notification -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="toast-container">
+                <div class="toast show align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            @TempData["SuccessMessage"]
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Header -->
+        <div class="page-header">Edit Student</div>
+
+        <!-- Form -->
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.StudentId)
+
+            <div class="form-group mb-3">
+                @Html.LabelFor(model => model.Name)
+                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @required = "required", placeholder = "Enter name" })
+                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "validation-message" })
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <input type="submit" value="Save" class="btn btn-submit" />
+                @Html.ActionLink("Back to List", "ManageStudent", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toastElement = document.querySelector('.toast');
+            if (toastElement) {
+                var toast = new bootstrap.Toast(toastElement, { delay: 10000 });
+                toast.show();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+﻿@model IEnumerable<WebApplication13.Models.Judge>
+@{
+    ViewBag.Title = "Manage Judges";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewBag.Title</title>
+
+    <!-- Bootstrap & FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+
+        .page-header {
+            padding-top: 13%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+                font-weight: bold;
+            }
+
+        .judge-table {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+            .judge-table th {
+                background: black;
+                color: white;
+                text-align: center;
+            }
+
+            .judge-table td {
+                text-align: center;
+                vertical-align: middle;
+            }
+
+        .btn {
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        .btn-delete {
+            background-color: red;
+            color: white;
+            padding: 6px 10px;
+        }
+
+            .btn-delete:hover {
+                background-color: darkred;
+                color: white;
+            }
+
+        .btn-add {
+            background-color: red;
+            color: white;
+        }
+
+            .btn-add:hover {
+                background-color: orangered;
+                color: white;
+            }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: black;
+        }
+
+            .back-button:hover {
+                background-color: #333;
+            }
+
+        .masked-password {
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .btn-toggle-password {
+            border: none;
+            background: none;
+            color: #007bff;
+            cursor: pointer;
+        }
+
+            .btn-toggle-password:hover {
+                color: #0056b3;
+            }
+    </style>
+</head>
+<body>
+
+    @Html.AntiForgeryToken()
+
+    <a href="@Url.Action("Dashboard", "Adminn")" class="btn back-button text-white">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="page-header">
+        <h1><i class="fas fa-user-tie me-2"></i> Manage Judges</h1>
+    </div>
+
+    <div class="judge-table">
+        <table class="table table-bordered table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Judge ID</th>
+                    <th>Name</th>
+                    <th>Password</th>
+                    <th>Email</th>
+                    <th>Jury ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var judge in Model)
+                    {
+                        <tr id="row-@judge.JudgeId">
+                            <td>@judge.JudgeId</td>
+                            <td>@judge.Name</td>
+                            <td>
+                                <span class="masked-password" data-password="@judge.password">******</span>
+                                <button type="button" class="btn-toggle-password ms-2" title="Toggle Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </td>
+                            <td>@judge.Email</td>
+                            <td>@judge.JuryId</td>
+                            <td>
+                                <button class="btn btn-delete btn-sm delete-btn"
+                                        data-id="@judge.JudgeId"
+                                        data-jury="@judge.JuryId"
+                                        title="Delete Judge">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No judges found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("CreateJudge", "Adminn")" class="btn btn-add">➕ Add New Judge</a>
+    </div>
+
+    <script>
+        // Handle judge deletion
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const judgeId = this.getAttribute('data-id');
+                const juryId = this.getAttribute('data-jury');
+
+                if (juryId && juryId !== "0" && juryId !== "") {
+                    alert("Judge is part of a jury and cannot be deleted.");
+                    return;
+                }
+
+                if (!confirm("Are you sure you want to delete this judge?")) return;
+
+                const formData = new FormData();
+                formData.append('__RequestVerificationToken',
+                    document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+                fetch(`/Adminn/DeleteJudge/${judgeId}`, {
+                    method: 'POST',
+                    body: formData
+                })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            document.getElementById(`row-${judgeId}`).remove();
+                            alert("Judge deleted successfully.");
+                        } else {
+                            alert(data.message || "Deletion failed.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error(error);
+                        alert("An error occurred.");
+                    });
+            });
+        });
+
+        // Toggle password visibility
+        document.querySelectorAll(".btn-toggle-password").forEach(button => {
+            button.addEventListener("click", function () {
+                const span = this.previousElementSibling;
+                const actualPassword = span.getAttribute("data-password");
+
+                if (span.textContent === "******") {
+                    span.textContent = actualPassword;
+                    this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                } else {
+                    span.textContent = "******";
+                    this.innerHTML = '<i class="fas fa-eye"></i>';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

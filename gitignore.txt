@@ -1,0 +1,37 @@
+﻿# Ignore Visual Studio cache
+.vs/
+
+# User-specific files
+*.user
+*.suo
+
+# Build results
+bin/
+obj/
+
+# IIS Express
+*.vspscc
+*.vssscc
+
+# NuGet packages
+packages/
+*.nupkg
+
+# Logs and temporary files
+*.log
+*.cache
+
+# Publish profiles
+*.pubxml
+*.pubxml.user
+
+# Resharper / Rider
+_ReSharper*/
+*.DotSettings.user
+
+# Database files
+*.mdf
+*.ldf
+
+# Others
+*.vsidx

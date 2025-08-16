@@ -1,0 +1,133 @@
+﻿@model IEnumerable<WebApplication13.Models.ProposalViewModel>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Review Proposals</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            color: #333;
+        }
+
+        .page-header {
+            color: black;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .page-header h2 {
+                margin: 0;
+                font-size: 1.8rem;
+                color: black;
+            }
+
+        .proposal-table {
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+        }
+
+            .proposal-table th {
+                background-color: black;
+                color: white;
+                font-weight: bold;
+                text-align: center;
+                padding: 12px;
+            }
+
+            .proposal-table td {
+                text-align: center;
+                padding: 12px;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .proposal-table tbody tr:nth-child(even) td {
+                background-color: #f1f1f1;
+            }
+
+            .proposal-table tbody tr:hover td {
+                background-color: #f0f8ff;
+            }
+
+        .btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+            .btn:hover {
+                background-color: #333;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+                color: white;
+            }
+
+        .back-button-inside {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="proposal-table">
+        <!-- Back Button -->
+        <div class="mb-4">
+            <a href="@Url.Action("Dashboard", "Group")" class="btn back-button-inside">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h2><i class="fas fa-file-alt me-2"></i> Review Proposals</h2>
+        </div>
+
+        <!-- Table -->
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Proposal Title</th>
+                    <th>Proposal Description</th>
+                    <th>Jury ID</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var proposal in Model)
+                {
+                    <tr>
+                        <td>@proposal.ProposalTitle</td>
+                        <td>@proposal.ProposalDescription</td>
+                        <td>@proposal.JuryId</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

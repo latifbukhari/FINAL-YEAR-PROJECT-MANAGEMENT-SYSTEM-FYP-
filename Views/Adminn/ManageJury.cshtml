@@ -1,0 +1,129 @@
+﻿@model IEnumerable<WebApplication13.Models.Jury>
+
+@{
+    ViewBag.Title = "Manage Jury";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@ViewBag.Title</title>
+
+    <!-- Bootstrap and Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: black;
+            border-color: #28a745;
+            color: white;
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+            .back-button:hover {
+                background-color: black;
+                color: white;
+            }
+
+        .page-header {
+            margin-top: 60px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .jury-table {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-add {
+            background-color: red;
+            color: white;
+            font-weight: bold;
+            border-radius: 8px;
+            padding: 10px 20px;
+            text-decoration: none;
+        }
+
+            .btn-add:hover {
+                background-color: red;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Back Button -->
+    <a href="@Url.Action("Dashboard", "Adminn")" class="btn back-button">
+        <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-user-tie me-2"></i> Manage Jury</h1>
+    </div>
+
+    <!-- Jury Table -->
+    <div class="jury-table">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Jury ID</th>
+                    <th>Jury Name</th>
+                    <th style="width: 150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var jury in Model)
+                    {
+                        <tr>
+                            <td>@jury.JuryId</td>
+                            <td>@jury.JuryName</td>
+                            <td>
+                                <a href="@Url.Action("EditJury", "Adminn", new { id = jury.JuryId })" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No jury found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add New Jury Button -->
+    <div class="text-center mt-4">
+        <a href="@Url.Action("CreateJury", "Adminn")" class="btn btn-add">
+            <i class="fas fa-plus"></i> Add New Jury
+        </a>
+    </div>
+
+</body>
+</html>

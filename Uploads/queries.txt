@@ -1,0 +1,89 @@
+4. Queries for Different Roles (With Updated YearTerm Column)
+For Groups (See Only Their Project)
+sql
+Copy code
+SELECT ProjectID, ProjectTitle, Description, YearTerm, ProjectLink
+FROM Projects
+WHERE GroupID = @GroupID;
+For Supervisors (See Projects of Assigned Groups)
+sql
+Copy code
+SELECT P.ProjectID, P.ProjectTitle, P.Description, P.YearTerm, P.ProjectLink, G.GroupName
+FROM Projects P
+INNER JOIN Groups G ON P.GroupID = G.GroupID
+WHERE G.SupervisorID = @SupervisorID;
+For Admins (See All Projects Across All Years and Terms)
+sql
+Copy code
+SELECT P.ProjectID, P.ProjectTitle, P.Description, P.YearTerm, P.ProjectLink, G.GroupName, S.Name AS SupervisorName
+FROM Projects P
+INNER JOIN Groups G ON P.GroupID = G.GroupID
+LEFT JOIN Supervisors S ON G.SupervisorID = S.SupervisorID;
+5. Validation Query: Check Year-Term Values
+To verify projects by year-term, run:
+
+sql
+Copy code
+SELECT YearTerm, COUNT(ProjectID) AS ProjectCount
+FROM Projects
+GROUP BY YearTerm;
+
+
+-------------------attendence-----------------
+3. Queries
+For Supervisors (View Attendance for All Assigned Groups)
+sql
+Copy code
+SELECT A.AttendanceID, A.Date, A.Status, S.StudentName, G.GroupName
+FROM Attendance A
+INNER JOIN Students S ON A.StudentID = S.StudentID
+INNER JOIN Groups G ON A.GroupID = G.GroupID
+WHERE G.SupervisorID = @SupervisorID
+ORDER BY A.Date DESC;
+For Groups (View Attendance for Their Group Only)
+sql
+Copy code
+SELECT A.AttendanceID, A.Date, A.Status, S.StudentName
+FROM Attendance A
+INNER JOIN Students S ON A.StudentID = S.StudentID
+WHERE A.GroupID = @GroupID
+ORDER BY A.Date DESC;
+Mark Attendance (Supervisor)
+When a supervisor wants to mark attendance for a group:
+
+sql
+Copy code
+INSERT INTO Attendance (GroupID, Date, StudentID, Status)
+VALUES (@GroupID, @Date, @StudentID, @Status);
+
+
+
+-------------------------results---------------------------------------
+2. Queries
+For Groups (Submit Task)
+sql
+Copy code
+INSERT INTO Tasks (GroupID, DateSubmitted, TaskDescription, TaskFile)
+VALUES (@GroupID, @DateSubmitted, @TaskDescription, @TaskFile);
+For Supervisors (View All Submitted Tasks)
+sql
+Copy code
+SELECT T.TaskID, T.DateSubmitted, T.TaskDescription, T.TaskFile, G.GroupName, S.StudentName
+FROM Tasks T
+INNER JOIN Groups G ON T.GroupID = G.GroupID
+INNER JOIN Students S ON G.GroupID = S.GroupID
+WHERE G.SupervisorID = @SupervisorID
+ORDER BY T.DateSubmitted DESC;
+For Supervisors (Give Remarks and Grade)
+sql
+Copy code
+INSERT INTO Results (TaskID, SupervisorID, Remarks, Grade, DateReviewed)
+VALUES (@TaskID, @SupervisorID, @Remarks, @Grade, @DateReviewed);
+For Groups (View Their Submitted Task and Remarks)
+sql
+Copy code
+SELECT T.TaskID, T.DateSubmitted, T.TaskDescription, T.TaskFile, R.Remarks, R.Grade
+FROM Tasks T
+LEFT JOIN Results R ON T.TaskID = R.TaskID
+WHERE T.GroupID = @GroupID
+ORDER BY T.DateSubmitted DESC;

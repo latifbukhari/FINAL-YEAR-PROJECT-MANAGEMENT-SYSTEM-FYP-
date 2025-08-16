@@ -1,0 +1,10 @@
+        <!--<div class="form-group">
+            <label class="form-label">Select Judges (Select Exactly 3):</label>
+            @foreach (var judge in ViewBag.Judges)
+            {
+                <div class="form-check">
+                    <input type="checkbox" name="selectedJudges" value="@judge.JudgeId" class="form-check-input" id="judge-@judge.JudgeId" />
+                    <label for="judge-@judge.JudgeId" class="form-check-label">@judge.Name (@judge.Email)</label>
+                </div>
+            }
+        </div>-->

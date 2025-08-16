@@ -1,0 +1,139 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Final Year Project Management</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/img/123.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: normal;
+            image-rendering: auto;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #0d1b2a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            color: #000000;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            border-top: 1px solid #ccc;
+        }
+
+        .login-container {
+            width: 70%;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .overlay {
+            background-color: rgba(13, 27, 42, 0.85);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            color: #f8f9fa;
+        }
+
+        .instructions h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: #ffc107;
+        }
+
+        .instructions p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .instructions a {
+            color: #ffc107;
+            text-decoration: underline;
+        }
+
+        .login-links a {
+            display: block;
+            background-color: transparent;
+            border: 2px solid #ffc107;
+            color: #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+            .login-links a:hover {
+                background-color: #ffc107;
+                color: #0d1b2a;
+                text-decoration: none;
+            }
+
+        .forgot-btn {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0.5px solid #666;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="overlay">
+            <!-- Login Links -->
+            <div class="login-links">
+                @Html.ActionLink("Group Login", "GroupLogin", "Group")
+                @Html.ActionLink("Admin Login", "Login", "Adminn")
+                @Html.ActionLink("Supervisor Login", "SupervisorLogin", "Supervisor")
+                @Html.ActionLink("Judge Login", "Login", "judge")
+
+                <!-- Forgot Password Button -->
+                <button class="btn btn-warning forgot-btn" onclick="showForgotPassword()">Forgot Password?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Alert Script -->
+    <script>
+        function showForgotPassword() {
+            alert("Contact Admin for your password.\nEmail: owaisalam2023@gmail.com");
+        }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

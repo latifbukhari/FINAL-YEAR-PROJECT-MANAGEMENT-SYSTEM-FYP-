@@ -1,0 +1,112 @@
+﻿@model WebApplication13.Models.Task
+
+@{
+    ViewBag.Title = "Assign Task";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: black;
+            padding: 20px;
+        }
+
+        .form-container {
+            background-color: #fff;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .form-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-assign {
+            background-color: #000;
+            color: #fff;
+            padding: 12px 24px;
+            border: none;
+            font-size: 1rem;
+            width: 100%;
+            text-align: center;
+            cursor: pointer;
+        }
+
+            .btn-assign:hover {
+                background-color: #333;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <a href="@Url.Action("Dashboard", "Supervisor")" class="btn btn-dark mb-3"><i class="fas fa-arrow-left"></i> Back</a>
+
+        <h3 class="text-center mb-4">Assign Task</h3>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        @using (Html.BeginForm("AssignTask", "Supervisor", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="form-row">
+                <div class="form-column mb-3">
+                    <label for="Title" class="form-label">Task Title</label>
+                    @Html.TextBoxFor(m => m.Title, new { @class = "form-control", id = "Title", required = "required" })
+                </div>
+
+                <div class="form-column mb-3">
+                    <label for="Description" class="form-label">Task Description</label>
+                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", id = "Description", required = "required" })
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-column mb-3">
+                    <label for="Deadline" class="form-label">Deadline</label>
+                    @Html.TextBoxFor(m => m.Deadline, "{0:yyyy-MM-ddTHH:mm}", new { type = "datetime-local", @class = "form-control", id = "Deadline", required = "required" })
+                </div>
+
+                <div class="form-column mb-3">
+                    <label for="GroupID" class="form-label">Select Group</label>
+                    @Html.DropDownListFor(m => m.GroupId, ViewBag.Groups as SelectList, "Select Group", new { @class = "form-control", required = "required" })
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-column mb-3">
+                    <label for="TaskFile" class="form-label">Task File</label>
+                    <input type="file" name="file" id="TaskFile" class="form-control" required="required" />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-assign">Assign Task</button>
+        }
+    </div>
+
+</body>
+</html>

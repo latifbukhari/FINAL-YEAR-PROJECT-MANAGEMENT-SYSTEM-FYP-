@@ -1,0 +1,155 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/img/123.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: normal;
+            image-rendering: auto;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .about-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+            padding: 30px 15px;
+        }
+
+        .about-container {
+            background-color: rgba(44, 62, 80, 0.7); /* <-- Semi-transparent background */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #F39C12;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #BDC3C7;
+            margin-bottom: 30px;
+        }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .team-member {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            padding: 20px;
+            width: 200px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+            .team-member:hover {
+                transform: translateY(-8px);
+            }
+
+            .team-member h3 {
+                color: #ffffff;
+                margin-bottom: 5px;
+            }
+
+        .member-role {
+            color: #4c9fff;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .team-member p {
+            color: #cccccc;
+            font-size: 13px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #F39C12;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+            .contact-button:hover {
+                background-color: #E67E22;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="about-wrapper">
+        <div class="about-container">
+            <h3 class="section-title">THE TEAM</h3>
+            <p class="section-subtitle">The ones who run this project</p>
+
+            <div class="team-grid">
+                <!-- Team Members -->
+                <div class="team-member">
+                    <h3>M.Owais</h3>
+                    <p class="member-role">Team Lead</p>
+                    <p>Student of PAF KIET.</p>
+                    <a href="https://wa.me/923308173231" class="contact-button"><i class="fa fa-envelope"></i> Contact</a>
+                </div>
+                <div class="team-member">
+                    <h3>M.Abdullah</h3>
+                    <p class="member-role">Front End Developer</p>
+                    <p>Student of PAF KIET.</p>
+                    <a href="https://wa.me/923269397404" class="contact-button"><i class="fa fa-envelope"></i> Contact</a>
+                </div>
+                <div class="team-member">
+                    <h3>Abdul Latif</h3>
+                    <p class="member-role">Database Developer</p>
+                    <p>Student of PAF KIET.</p>
+                    <a href="https://wa.me/923182048121" class="contact-button"><i class="fa fa-envelope"></i> Contact</a>
+                </div>
+                <div class="team-member">
+                    <h3>A. Rehman</h3>
+                    <p class="member-role">Backend Developer</p>
+                    <p>Student of PAF KIET.</p>
+                    <a href="https://wa.me/923483535482" class="contact-button"><i class="fa fa-envelope"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

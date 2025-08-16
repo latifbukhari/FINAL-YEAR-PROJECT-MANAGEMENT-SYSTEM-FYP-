@@ -1,0 +1,47 @@
+CREATE TABLE Tasks(
+    TaskID INT PRIMARY KEY IDENTITY(1,1),        -- Primary key for Task
+    GroupID INT NOT NULL,                         -- Foreign key to Groups table
+    SupervisorID INT NOT NULL,                    -- Foreign key to Supervisors table
+    TaskDescription NVARCHAR(MAX) NOT NULL,       -- Task description
+    AssignedDate DATE NOT NULL,                   -- Date when the task was assigned
+    Deadline DATE NOT NULL,                       -- Task submission deadline
+    SubmissionStatus BIT NULL,                    -- Status of submission (True for Submitted, False for Not Submitted)
+    TaskFile NVARCHAR(MAX) NULL,                  -- File path to the task file (if any)
+    FOREIGN KEY (GroupID) REFERENCES Groups(GroupID), -- Foreign key relation to Groups table
+    FOREIGN KEY (SupervisorID) REFERENCES Supervisors(SupervisorID) -- Foreign key relation to Supervisors table
+);
+
+CREATE TABLE results (
+    ResultID INT PRIMARY KEY IDENTITY(1,1),
+    TaskID INT NOT NULL,  -- Links to Task table
+    SupervisorID INT NOT NULL,  -- Links to Supervisor
+    Remarks NVARCHAR(MAX) NULL,  -- Remarks from the supervisor
+    Grade NVARCHAR(50) NULL,  -- Optional grade for the task
+    DateReviewed DATE NOT NULL,  -- Date the supervisor reviewed the task
+    FOREIGN KEY (TaskID) REFERENCES Tasks(TaskID),
+    FOREIGN KEY (SupervisorID) REFERENCES Supervisors(SupervisorID)
+);
+
+select * from Projects
+
+
+
+
+----------------------------------------------------------
+CREATE TABLE Students (
+    StudentID INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(MAX) NOT NULL,
+    GroupID INT NOT NULL,
+    FOREIGN KEY (GroupID) REFERENCES Groups(GroupID)
+);
+
+
+
+CREATE TABLE Supervisors (
+    SupervisorID INT PRIMARY KEY IDENTITY(1,1),
+    Name NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(100) NOT NULL UNIQUE,
+    PasswordHash NVARCHAR(MAX) NOT NULL
+);

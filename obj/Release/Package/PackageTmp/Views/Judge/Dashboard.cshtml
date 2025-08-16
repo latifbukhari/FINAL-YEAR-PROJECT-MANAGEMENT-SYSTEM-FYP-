@@ -1,0 +1,106 @@
+﻿@{
+    ViewBag.Title = "Judge Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/img/123.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: normal;
+            image-rendering: auto;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .dashboard-title {
+            font-size: 2.2rem;
+            color: #00c6ff;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .btn-dashboard {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-dashboard:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.5);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+        }
+
+        .btn-logout:hover {
+            box-shadow: 0 6px 20px rgba(255, 95, 109, 0.5);
+        }
+
+       /* @@media (max-width: 576px) {
+            .dashboard-container {
+                margin: 30px 20px;
+                padding: 30px 20px;
+            }*/
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container dashboard-container">
+        <div class="dashboard-title">Judge Dashboard</div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <a href="@Url.Action("ViewAssignedGroups", "Judge")" class="btn btn-dashboard">
+            <i class="fas fa-users"></i> View Assigned Groups
+        </a>
+        <a href="@Url.Action("ReviewProposals", "Judge")" class="btn btn-dashboard">
+            <i class="fas fa-file-alt"></i> Review Proposals
+        </a>
+        <a href="@Url.Action("Logout", "Judge")" class="btn btn-dashboard btn-logout">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

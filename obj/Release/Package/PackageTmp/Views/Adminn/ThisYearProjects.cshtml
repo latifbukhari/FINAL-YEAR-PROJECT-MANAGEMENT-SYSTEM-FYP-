@@ -1,0 +1,175 @@
+﻿@model List<WebApplication13.Models.Project>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projects</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            color: black;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin-top: 40px;
+            padding-top: 5px;;
+        }
+
+        .card {
+            border-radius: 12px;
+            border: none;
+            padding: 10px;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+            background: white;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .back-button {
+            margin-bottom: 20px;
+        }
+
+        .project-table th {
+            background-color: black;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .project-table td {
+            text-align: center;
+            padding: 12px;
+            vertical-align: middle;
+        }
+
+        media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .back-button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <!-- Back Button at top, inside content -->
+            <div class="mb-3">
+                <a href="@Url.Action("Dashboard", "Adminn")" class="btn back-button">
+                    <i class="fas fa-arrow-left"></i> Back
+                </a>
+            </div>
+
+            <h2><i class="fas fa-project-diagram me-2"></i> Projects</h2>
+
+            <!-- Filter Buttons -->
+            <div class="d-flex justify-content-center mb-4">
+                <a href="@Url.Action("ThisYearProjects", "Adminn")" class="btn mx-2">This Year's Projects</a>
+                <a href="@Url.Action("TotalProjects", "Adminn")" class="btn mx-2">Total Projects</a>
+            </div>
+
+            <!-- Projects Table -->
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped project-table">
+                    <thead>
+                        <tr>
+                            <th>Project ID</th>
+                            <th>Group ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Submission Date</th>
+                            <th>Submission File</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var project in Model)
+                            {
+                                <tr>
+                                    <td>@project.ProjectID</td>
+                                    <td>@project.GroupId</td>
+                                    <td>@project.Title</td>
+                                    <td>@project.Description</td>
+                                    <td>@(project.SubmissionDate.HasValue ? project.SubmissionDate.Value.ToString("yyyy-MM-dd") : "N/A")</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(project.SubmissionFilePath))
+                                        {
+                                            <a href="@Url.Content(project.SubmissionFilePath)" target="_blank" class="btn">Download</a>
+                                        }
+                                        else
+                                        {
+                                            <span>No File</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No projects found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

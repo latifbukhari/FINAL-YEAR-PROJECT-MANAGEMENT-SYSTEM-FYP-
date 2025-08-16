@@ -1,0 +1,182 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/img/123.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: normal;
+            image-rendering: auto;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.5rem;
+            color: #00c6ff;
+            font-weight: bold;
+        }
+
+        .dashboard-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.5);
+        }
+
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn i {
+            margin-right: 6px;
+        }
+
+        .logout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 95, 109, 0.5);
+        }
+
+        media (max-width: 768px) {
+            .dashboard-btn {
+                margin-bottom: 15px;
+            }
+
+            .logout-container {
+                position: static;
+                text-align: center;
+                margin-top: 20px;
+                margin-bottom: -40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logout Button -->
+    <div class="logout-container">
+        <a href="@Url.Action("Login", "Adminn")" class="btn logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div class="container dashboard-container">
+        <div class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <a href="@Url.Action("AddSupervisor", "Adminn")" class="btn dashboard-btn">Add Supervisor</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("AssignGroupsToSupervisor", "Adminn")" class="btn dashboard-btn">Change Supervisor</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("CreateGroup", "Adminn")" class="btn dashboard-btn">Create Groups</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("ManageGroups", "Adminn")" class="btn dashboard-btn">Manage Groups</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("ManageSupervisors", "Adminn")" class="btn dashboard-btn">Manage Supervisor</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("ManageStudent", "Adminn")" class="btn dashboard-btn">Manage Student</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("CreateJudge", "Adminn")" class="btn dashboard-btn">Create Judges</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("CreateJury", "Adminn")" class="btn dashboard-btn">Create Juries</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("AssignGroupsToJury", "Adminn")" class="btn dashboard-btn">AssignGroupsToJury</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("ThisYearProjects", "Adminn")" class="btn dashboard-btn">This Year Projects</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("TotalProjects", "Adminn")" class="btn dashboard-btn">Total Projects</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("ManageJury", "Adminn")" class="btn dashboard-btn">Manage Jury</a>
+            </div>
+
+            <div class="col-md-4">
+                <a href="@Url.Action("ManageJudge", "Adminn")" class="btn dashboard-btn">Manage Judge</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("ViewContact", "Adminn")" class="btn dashboard-btn">View Queries</a>
+            </div>
+            <div class="col-md-4">
+                <a href="@Url.Action("AddStudent", "Adminn")" class="btn dashboard-btn">Add Student</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

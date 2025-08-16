@@ -1,0 +1,203 @@
+﻿@{
+    var supervisorWhatsAppNumber = ViewBag.SupervisorWhatsAppNumber as string;
+    var isSubmittedToJury = (bool)(ViewBag.IsSubmittedToJury ?? false);
+    var isJuryApproved = (bool)(ViewBag.IsJuryApproved ?? false);
+    var proposal = Model?.FirstOrDefault();
+
+    ViewBag.Title = "Group Dashboard";
+    Layout = null;
+
+    string disabledIfNotApprovedClass = isJuryApproved ? "" : "disabled-link";
+    string disabledIfSubmittedClass = isSubmittedToJury ? "disabled-link" : "";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url('/img/123.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            background-size: cover;
+            color: #212529;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.2rem;
+            color: #00c6ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            color: #bbb;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+        }
+
+            .dashboard-btn:hover:not(.disabled-link) {
+                transform: scale(1.04);
+                box-shadow: 0 6px 20px rgba(0, 114, 255, 0.5);
+            }
+
+        .disabled-link {
+            pointer-events: none;
+            background: #444 !important;
+            color: #888 !important;
+            cursor: not-allowed;
+            box-shadow: none !important;
+            transform: none !important;
+            text-decoration: none !important;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+            .whatsapp-btn:hover:not(.disabled-link) {
+                box-shadow: 0 6px 20px rgba(18, 140, 126, 0.5);
+            }
+
+        .logout-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .logout-btn {
+            padding: 10px 18px;
+            font-size: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff5f6d, #ffc371);
+            border: none;
+            color: white;
+            transition: 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .logout-btn:hover {
+                transform: scale(1.05);
+                box-shadow: 0 6px 20px rgba(255, 95, 109, 0.5);
+            }
+
+        .submission-status {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #ffd369;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <a href="@Url.Action("GroupLogin", "Group")" class="btn logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div class="container dashboard-container">
+        <div class="dashboard-header">
+            <h2>Group Dashboard</h2>
+            <p>Welcome to your dashboard. Use the buttons below to manage your work.</p>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("CreateProject", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">Submit To Supervisor</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("ApprovedProposals", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">View Approved Proposal</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("ViewProposalStatus", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">View Proposal Status</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("Tasks", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">View Tasks</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("ViewProjects", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">View Project</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("GroupAttendance", "Group")" class="btn dashboard-btn @disabledIfNotApprovedClass">Attendance Report</a>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <a href="@Url.Action("SubmitProposal", "Group")" class="btn dashboard-btn @disabledIfSubmittedClass">Submit Proposal To Jury</a>
+            </div>
+          
+
+            <div class="col-md-4 col-sm-6">
+                @if (!string.IsNullOrWhiteSpace(supervisorWhatsAppNumber))
+                {
+                    <a href="https://wa.me/@(supervisorWhatsAppNumber.Trim())" class="btn dashboard-btn whatsapp-btn @disabledIfNotApprovedClass" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp"></i> Contact Supervisor
+                    </a>
+                }
+            </div>
+        </div>
+
+                <p class="submission-status">
+                    @if (!isSubmittedToJury)
+                    {
+                        <text>⚠️ You have not submitted your proposal to the jury yet.</text>
+                    }
+                    else if (!isJuryApproved)
+                    {
+                        <text>⏳ Your proposal is submitted and pending jury approval.</text>
+                    }
+                    else
+                    {
+                        <text>✅ Your proposal is approved by the jury. You can now proceed.</text>
+                    }
+                </p>
+            </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".disabled-link").forEach(link => {
+                link.addEventListener("click", e => e.preventDefault());
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿@model WebApplication13.Models.Task
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Task</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2>Submit Task for @Model.Title</h2>
+    </div>
+
+    <!-- Form Container -->
+    <div class="form-container">
+        @using (Html.BeginForm("SubmitTask", "Group", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.Hidden("taskId", Model.TaskID)
+
+            <div class="form-group">
+                <label for="file" class="form-label">Upload File</label>
+                <input type="file" name="file" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-paper-plane me-2"></i> Submit Task
+            </button>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
